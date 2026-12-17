@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>제101회 금천초 졸업식 업무 안내 및 관리</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .stage-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased pb-20">
+
+    <!-- 상단 헤더 / 인포그래픽 요약 배너 -->
+    <header class="stage-gradient text-white shadow-lg relative overflow-hidden">
+        <!-- 배경 장식 SVG -->
+        <svg class="absolute right-0 top-0 h-full opacity-10 pointer-events-none" viewBox="0 0 400 400" fill="none">
+            <circle cx="300" cy="100" r="180" fill="white"/>
+            <path d="M50 350 L200 150 L350 350 Z" fill="white"/>
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <h1 id="dash-title" class="text-2xl sm:text-4xl font-black tracking-tight">
+                        제101회 금천초 졸업식 업무 대시보드
+                    </h1>
+                    <p id="dash-subtitle" class="mt-2 text-blue-100 text-sm sm:text-base font-light">
+                        "아쉬운 이별, 새로운 출발!" — 전 교직원이 함께 만드는 건전하고 뜻깊은 졸업식
+                    </p>
+                </div>
+
+                <!-- 핵심 개요 카드 -->
+                <div class="relative bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20">
+                    <button onclick="openHeaderModal()" class="absolute -top-2.5 -right-2.5 bg-white text-blue-700 hover:bg-blue-50 text-xs font-bold px-2.5 py-1 rounded-full shadow-md border border-blue-100 transition-colors cursor-pointer" title="대시보드 개요 수정">
+                        ✏️ 대시보드 수정
+                    </button>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <div class="text-center px-2">
+                            <div class="text-xs text-blue-200">졸업식 일시</div>
+                            <div id="dash-date" class="font-bold text-sm sm:text-base mt-0.5">2027. 1. 7.(목)</div>
+                            <div id="dash-time" class="text-xs text-amber-300 font-semibold">오전 10:00~</div>
+                        </div>
+                        <div class="text-center px-2 border-l border-white/20">
+                            <div class="text-xs text-blue-200">장소</div>
+                            <div id="dash-place" class="font-bold text-sm sm:text-base mt-0.5">본교 강당</div>
+                            <div id="dash-place-sub" class="text-xs text-blue-200">(금천관)</div>
+                        </div>
+                        <div class="text-center px-2 col-span-2 sm:col-span-1 border-t sm:border-t-0 sm:border-l border-white/20 pt-2 sm:pt-0">
+                            <div class="text-xs text-blue-200">참석 대상</div>
+                            <div id="dash-target" class="font-bold text-sm sm:text-base mt-0.5">4~6학년·학부모</div>
+                            <div id="dash-target-sub" class="text-xs text-emerald-300 font-semibold">전 교직원 협조</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨테이너 -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20 space-y-8">
+
+        <!-- 1. 인포그래픽 KPI 요약 위젯 -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="kpi-section">
+            <div class="glass-card rounded-2xl p-5 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl shrink-0">📋</div>
+                <div>
+                    <p class="text-xs font-medium text-slate-500">전체 등록 업무</p>
+                    <p class="text-2xl font-black text-slate-800" id="stat-total">0건</p>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl shrink-0">✅</div>
+                <div>
+                    <p class="text-xs font-medium text-slate-500">준비 완료율</p>
+                    <div class="flex items-baseline gap-2">
+                        <p class="text-2xl font-black text-emerald-600" id="stat-progress">0%</p>
+                        <span class="text-xs text-slate-400" id="stat-completed-count">(0/0)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl shrink-0">👥</div>
+                <div>
+                    <p class="text-xs font-medium text-slate-500">참여 부서/담당</p>
+                    <p class="text-2xl font-black text-slate-800" id="stat-roles">0개 영역</p>
+                </div>
+            </div>
+            <div onclick="document.getElementById('budget-section').scrollIntoView({behavior: 'smooth'})" class="glass-card rounded-2xl p-5 shadow-sm flex items-center gap-4 cursor-pointer hover:border-rose-300 transition-colors" title="클릭하여 예산 상세 내역 보기">
+                <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl shrink-0">💰</div>
+                <div>
+                    <p class="text-xs font-medium text-slate-500">총 운영 예산 (클릭하여 관리)</p>
+                    <p class="text-xl sm:text-2xl font-black text-slate-800" id="stat-budget">2,150,000원</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 시각적 인포그래픽: 타임라인 & 부서별 업무 비중 차트 -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- 좌측 2칸: 추진 로드맵 인포그래픽 -->
+            <div class="lg:col-span-2 glass-card rounded-2xl p-6 shadow-sm">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                            <span class="w-2 h-6 bg-blue-600 rounded-full"></span>
+                            단계별 추진 로드맵 (인포그래픽)
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">12월 사전 준비부터 1월 7일 본식까지 주요 마일스톤</p>
+                    </div>
+                </div>
+
+                <!-- 가로형 스텝 인포그래픽 -->
+                <div class="relative">
+                    <div class="hidden sm:block absolute top-8 left-0 w-full h-1 bg-slate-200 rounded-full"></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 relative z-10">
+                        <!-- Step 1 -->
+                        <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-4 relative">
+                            <div class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-sm flex items-center justify-center mb-3 shadow-md">1</div>
+                            <span class="text-xs font-bold text-blue-600">~ 12. 24.(목)</span>
+                            <h3 class="font-bold text-slate-800 text-sm mt-1">기초 기획 및 사정</h3>
+                            <ul class="text-xs text-slate-600 mt-2 space-y-1 list-disc list-inside">
+                                <li>졸업성적 사정·수상자 선정</li>
+                                <li>플래카드·물품 품의</li>
+                                <li>생기부·건강기록부 점검</li>
+                                <li>1차 학부모 안내 SMS</li>
+                            </ul>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-4 relative">
+                            <div class="w-8 h-8 rounded-full bg-indigo-600 text-white font-bold text-sm flex items-center justify-center mb-3 shadow-md">2</div>
+                            <span class="text-xs font-bold text-indigo-600">12. 28. ~ 12. 31.</span>
+                            <h3 class="font-bold text-slate-800 text-sm mt-1">교육 및 대장·상장 제작</h3>
+                            <ul class="text-xs text-slate-600 mt-2 space-y-1 list-disc list-inside">
+                                <li>건전 졸업문화·학폭 예방교육</li>
+                                <li>학교장 회고사 작성</li>
+                                <li>수상대장·졸업대장 기록</li>
+                                <li>상장 및 졸업장 인쇄</li>
+                            </ul>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="bg-amber-50/70 border border-amber-100 rounded-xl p-4 relative">
+                            <div class="w-8 h-8 rounded-full bg-amber-500 text-white font-bold text-sm flex items-center justify-center mb-3 shadow-md">3</div>
+                            <span class="text-xs font-bold text-amber-600">1. 5.(화) ~ 1. 6.(수)</span>
+                            <h3 class="font-bold text-slate-800 text-sm mt-1">졸업주간 및 식장 세팅</h3>
+                            <ul class="text-xs text-slate-600 mt-2 space-y-1 list-disc list-inside">
+                                <li>6학년 졸업주간 프로그램</li>
+                                <li>졸업식 예행연습 (1.6)</li>
+                                <li>강당 식장 꾸미기·방송점검</li>
+                                <li>상품 진열 및 방역 준비</li>
+                            </ul>
+                        </div>
+                        <!-- Step 4 -->
+                        <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-4 relative">
+                            <div class="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold text-sm flex items-center justify-center mb-3 shadow-md">4</div>
+                            <span class="text-xs font-bold text-emerald-600">2027. 1. 7.(목)</span>
+                            <h3 class="font-bold text-slate-800 text-sm mt-1">제101회 졸업식 거행</h3>
+                            <ul class="text-xs text-slate-600 mt-2 space-y-1 list-disc list-inside">
+                                <li>식전 축하공연 및 본식</li>
+                                <li>부서별 당일 현장 지원</li>
+                                <li>교문 안전 귀가·순찰 지도</li>
+                                <li>식장 뒷정리 및 마무리</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 우측 1칸: 부서별 업무 분포 인포그래픽 차트 -->
+            <div class="glass-card rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-indigo-600 rounded-full"></span>
+                        담당 부서별 업무 비중
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-0.5">업무 수정/추가 시 실시간으로 반영됩니다</p>
+                </div>
+
+                <!-- 동적 가로 막대 인포그래픽 컨테이너 -->
+                <div id="role-chart-container" class="my-4 space-y-3 max-h-64 overflow-y-auto pr-1">
+                    <!-- JS로 렌더링 -->
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 text-xs text-slate-500 flex justify-between items-center">
+                    <span>※ 담당자 중심 전 교직원 협조 원칙</span>
+                    <button onclick="resetToDefaultData()" class="text-blue-600 hover:underline font-medium">초기 계획으로 복원</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 핵심 기능: 업무별 역할 안내 및 수정 관리 보드 -->
+        <section class="glass-card rounded-2xl p-6 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+                <div>
+                    <h2 class="text-xl font-black text-slate-800 flex items-center gap-2">
+                        🛠️ 업무별 역할 배정 및 수정 관리
+                    </h2>
+                    <p class="text-sm text-slate-500 mt-1">
+                        담당자별 해야 할 일을 필터링하여 확인하고, <span class="text-blue-600 font-semibold">역할 수정·추가·완료 체크</span>를 바로 진행할 수 있습니다.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openModal()" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer">
+                        <span>➕ 새 업무/역할 추가</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 탭 & 담당자 필터 바 -->
+            <div class="mt-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- 단계 탭 -->
+                <div class="inline-flex p-1 bg-slate-100 rounded-xl self-start">
+                    <button onclick="setPhaseFilter('ALL')" id="tab-ALL" class="phase-tab px-4 py-2 rounded-lg text-sm font-bold bg-white text-blue-600 shadow-sm transition-all">전체 업무</button>
+                    <button onclick="setPhaseFilter('PRE')" id="tab-PRE" class="phase-tab px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">사전 추진 업무</button>
+                    <button onclick="setPhaseFilter('DAY')" id="tab-DAY" class="phase-tab px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">졸업식 당일 업무 (1.7)</button>
+                    <button onclick="setPhaseFilter('EDU')" id="tab-EDU" class="phase-tab px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">생활지도·졸업주간</button>
+                </div>
+
+                <!-- 담당자 필터 칩 -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1" id="role-filter-chips">
+                    <!-- JS로 동적 생성 -->
+                </div>
+            </div>
+
+            <!-- 검색 및 완료 숨기기 옵션 -->
+            <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="relative flex-1 max-w-md">
+                    <input type="text" id="search-input" oninput="renderTasks()" placeholder="업무 내용, 담당자, 준비물 검색..." class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <span class="absolute left-3.5 top-2.5 text-slate-400">🔍</span>
+                </div>
+                <label class="inline-flex items-center gap-2 text-sm text-slate-600 cursor-pointer select-none">
+                    <input type="checkbox" id="hide-completed" onchange="renderTasks()" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500">
+                    <span>완료된 업무 숨기기</span>
+                </label>
+            </div>
+
+            <!-- 업무 카드 그리드 -->
+            <div id="tasks-grid" class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- JS로 렌더링 -->
+            </div>
+        </section>
+
+        <!-- 3-1. 총 운영 예산 상세 관리 섹션 -->
+        <section id="budget-section" class="glass-card rounded-2xl p-6 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+                <div>
+                    <h2 class="text-xl font-black text-slate-800 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-rose-500 rounded-full"></span>
+                        💰 소요 예산 상세 내역 및 관리
+                    </h2>
+                    <p class="text-sm text-slate-500 mt-1">
+                        졸업생 30명 기준 운영계획서 예산 내역입니다. 품목별 수량·단가를 <span class="text-rose-600 font-semibold">수정·추가·삭제</span>하면 총 예산이 자동 계산됩니다.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="bg-rose-50 border border-rose-200 text-rose-800 px-4 py-2 rounded-xl text-sm font-black">
+                        총계: <span id="budget-total-display">2,134,000원</span>
+                    </div>
+                    <button onclick="openBudgetModal()" class="inline-flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white font-semibold px-4 py-2 rounded-xl shadow-sm transition-all cursor-pointer text-sm">
+                        <span>➕ 예산 항목 추가</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-5 overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-600 text-xs uppercase border-b border-slate-200">
+                            <th class="py-3 px-4 font-bold">품명(목)</th>
+                            <th class="py-3 px-3 font-bold text-center">수량</th>
+                            <th class="py-3 px-3 font-bold text-center">단위</th>
+                            <th class="py-3 px-3 font-bold text-right">단가(원)</th>
+                            <th class="py-3 px-4 font-bold text-right">금액(원)</th>
+                            <th class="py-3 px-4 font-bold">예산세부항목</th>
+                            <th class="py-3 px-4 font-bold">비고</th>
+                            <th class="py-3 px-3 font-bold text-center">관리</th>
+                        </tr>
+                    </thead>
+                    <tbody id="budget-table-body" class="divide-y divide-slate-100">
+                        <!-- JS로 렌더링 -->
+                    </tbody>
+                    <tfoot>
+                        <tr class="bg-rose-50/60 border-t-2 border-rose-200 font-black text-slate-800">
+                            <td colspan="4" class="py-3 px-4 text-right">항목 합계 (자동 계산)</td>
+                            <td class="py-3 px-4 text-right text-rose-700" id="budget-sum-cell">2,134,000원</td>
+                            <td colspan="3" class="py-3 px-4 text-xs font-normal text-slate-500">※ 문서상 표기 총계: 2,150,000원 (상황에 따라 일부 품목/가격 변동 가능)</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4. 졸업식 당일 인포그래픽: 식순 흐름도 & 강당 배치도 -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- 제101회 졸업식 식순 (5칸) -->
+            <div class="lg:col-span-5 glass-card rounded-2xl p-6 shadow-sm flex flex-col">
+                <div class="flex items-start justify-between gap-2 mb-5">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-1">
+                            <span class="w-2 h-6 bg-emerald-500 rounded-full"></span>
+                            제101회 졸업식 식순
+                        </h2>
+                        <p class="text-xs text-slate-500" id="program-subtitle">2027. 1. 7.(목) 10:00~ 본교 강당(금천관)</p>
+                    </div>
+                    <button onclick="openProgramModal()" class="text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap">
+                        ➕ 식순 추가
+                    </button>
+                </div>
+
+                <div id="program-list" class="relative pl-6 border-l-2 border-blue-200 space-y-3.5">
+                    <!-- JS로 동적 렌더링 -->
+                </div>
+            </div>
+
+            <!-- 졸업식장(강당) 배치도 인포그래픽 (7칸) -->
+            <div class="lg:col-span-7 glass-card rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-1">
+                            <span class="w-2 h-6 bg-amber-500 rounded-full"></span>
+                            졸업식장(금천관) 좌석 및 동선 배치도
+                        </h2>
+                        <p class="text-xs text-slate-500">각 구역을 <span class="font-bold text-amber-600">마우스/터치로 드래그</span>하여 자유롭게 이동할 수 있습니다.</p>
+                    </div>
+                    <button onclick="resetFloorplan()" class="self-start sm:self-auto text-xs font-semibold text-slate-600 hover:text-amber-700 bg-slate-100 hover:bg-amber-50 border border-slate-200 px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+                        🔄 배치 초기화
+                    </button>
+                </div>
+
+                <!-- 드래그 가능한 강당 시각적 도면 -->
+                <div class="bg-slate-100 border-2 border-slate-300 rounded-2xl p-3 sm:p-4 space-y-3">
+                    <div id="floorplan-canvas" class="relative w-full h-[380px] sm:h-[420px] bg-white rounded-xl border border-dashed border-slate-300 overflow-hidden touch-none select-none" style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 20px 20px;">
+                        <!-- JS로 드래그 요소 렌더링 -->
+                    </div>
+
+                    <!-- 입구 및 안내 데스크 -->
+                    <div class="pt-1 flex flex-wrap justify-between items-center gap-2 text-xs">
+                        <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full font-semibold">🚪 강당 출입구: 안내·방역·덧신 (교무행정사/보건)</span>
+                        <span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-full font-semibold">🚗 교내 주차 안내: 행정실</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 6학년 졸업주간 & 건전 졸업문화 생활지도 요약 -->
+        <section class="glass-card rounded-2xl p-6 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-4">
+                <span class="w-2 h-6 bg-rose-500 rounded-full"></span>
+                추억을 남기는 6학년 졸업주간 프로그램 (담당: 6학년 담임)
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="border border-slate-200 rounded-xl p-4 bg-white">
+                    <span class="inline-block px-2.5 py-0.5 bg-blue-100 text-blue-700 rounded-md text-xs font-bold">1월 5일(화) · 2차시</span>
+                    <h3 class="font-bold text-slate-800 mt-2">우정 다지기 (학급 단합대회)</h3>
+                    <p class="text-xs text-slate-600 mt-1">친구와 우정 나누기 및 학급 단합시간 갖기</p>
+                    <div class="mt-3 pt-2 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
+                        <span>📍 교실</span>
+                        <span>🎒 롤링페이퍼</span>
+                    </div>
+                </div>
+                <div class="border border-slate-200 rounded-xl p-4 bg-white">
+                    <span class="inline-block px-2.5 py-0.5 bg-indigo-100 text-indigo-700 rounded-md text-xs font-bold">1월 6일(수) · 2차시</span>
+                    <h3 class="font-bold text-slate-800 mt-2">나의 다짐의식 (나의 자랑발표회)</h3>
+                    <p class="text-xs text-slate-600 mt-1">학교생활 추억 이야기 및 나의 꿈 다짐 발표하기</p>
+                    <div class="mt-3 pt-2 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
+                        <span>📍 교실</span>
+                        <span>🎒 개인 발표자료</span>
+                    </div>
+                </div>
+                <div class="border border-slate-200 rounded-xl p-4 bg-white">
+                    <span class="inline-block px-2.5 py-0.5 bg-amber-100 text-amber-700 rounded-md text-xs font-bold">1월 7일(목) · 2차시</span>
+                    <h3 class="font-bold text-slate-800 mt-2">추억을 영원히 (6년을 돌아보며)</h3>
+                    <p class="text-xs text-slate-600 mt-1">선생님·친구에게 편지쓰기, 학교 돌아보며 추억남기기</p>
+                    <div class="mt-3 pt-2 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
+                        <span>📍 교실·교내</span>
+                        <span>🎒 편지지</span>
+                    </div>
+                </div>
+                <div class="border border-slate-200 rounded-xl p-4 bg-emerald-50/50">
+                    <span class="inline-block px-2.5 py-0.5 bg-emerald-100 text-emerald-700 rounded-md text-xs font-bold">1월 7일(목) · 2차시</span>
+                    <h3 class="font-bold text-slate-800 mt-2">교정을 떠나며 (졸업식)</h3>
+                    <p class="text-xs text-slate-600 mt-1">졸업식 본식 참여 및 석별의 정 나누기</p>
+                    <div class="mt-3 pt-2 border-t border-slate-100 text-xs text-slate-500 flex justify-between">
+                        <span>📍 체육관(강당)</span>
+                        <span>🎓 본식 행사</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 역할 수정 및 추가 모달 -->
+    <div id="task-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 transform transition-all">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <h3 id="modal-title" class="text-lg font-black text-slate-800">업무 및 역할 수정</h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold px-2">✕</button>
+            </div>
+
+            <form id="task-form" onsubmit="saveTask(event)" class="mt-4 space-y-4">
+                <input type="hidden" id="edit-task-id">
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">업무 구분 *</label>
+                    <select id="edit-phase" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <option value="PRE">사전 추진 업무</option>
+                        <option value="DAY">졸업식 당일 업무 (2027.1.7.)</option>
+                        <option value="EDU">건전 졸업문화 및 생활지도</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">업무(추진) 내용 *</label>
+                    <input type="text" id="edit-title" required placeholder="예: 졸업장 인쇄 및 케이스 정리" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">담당자 / 부서 * (수정 가능)</label>
+                        <input type="text" id="edit-assignee" required list="assignee-suggestions" placeholder="예: 교무, 6학년 담임, 행정실" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <datalist id="assignee-suggestions">
+                            <option value="교무">
+                            <option value="교무행정사">
+                            <option value="6학년 담임">
+                            <option value="4·5학년 담임">
+                            <option value="행정실">
+                            <option value="보건교사">
+                            <option value="정보">
+                            <option value="생활">
+                            <option value="5-2">
+                            <option value="전교직원">
+                        </datalist>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">완료 기한 / 일시</label>
+                        <input type="text" id="edit-deadline" placeholder="예: 2026.12.31.(목)" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">준비물 및 세부 비고</label>
+                    <textarea id="edit-note" rows="2" placeholder="준비물, 협조 사항, 세부 역할 메모를 입력하세요." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+                </div>
+
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                    <button type="button" id="btn-delete-task" onclick="deleteCurrentTask()" class="text-rose-600 hover:bg-rose-50 px-3 py-2 rounded-xl text-sm font-semibold hidden">
+                        🗑️ 삭제하기
+                    </button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 text-sm font-semibold hover:bg-slate-50">취소</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm">저장하기</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- 대시보드 개요 수정 모달 -->
+    <div id="header-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 transform transition-all">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <h3 class="text-lg font-black text-slate-800">대시보드 기본 정보 수정</h3>
+                <button onclick="closeHeaderModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold px-2">✕</button>
+            </div>
+
+            <form id="header-form" onsubmit="saveHeaderInfo(event)" class="mt-4 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">대시보드 제목 *</label>
+                    <input type="text" id="edit-dash-title" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">부제목 / 슬로건</label>
+                    <input type="text" id="edit-dash-subtitle" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">졸업식 일자 *</label>
+                        <input type="text" id="edit-dash-date" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">시간</label>
+                        <input type="text" id="edit-dash-time" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">장소 *</label>
+                        <input type="text" id="edit-dash-place" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">장소 보조 표기</label>
+                        <input type="text" id="edit-dash-place-sub" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">참석 대상 *</label>
+                        <input type="text" id="edit-dash-target" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">대상 보조 표기</label>
+                        <input type="text" id="edit-dash-target-sub" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-4 border-t border-slate-100">
+                    <button type="button" onclick="closeHeaderModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 text-sm font-semibold hover:bg-slate-50">취소</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm">저장하기</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 식순 수정 및 추가 모달 -->
+    <div id="program-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 transform transition-all">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <h3 id="program-modal-title" class="text-lg font-black text-slate-800">졸업식 식순 수정</h3>
+                <button onclick="closeProgramModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold px-2">✕</button>
+            </div>
+
+            <form id="program-form" onsubmit="saveProgramItem(event)" class="mt-4 space-y-4">
+                <input type="hidden" id="edit-program-id">
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">식순 유형 *</label>
+                    <select id="edit-program-type" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <option value="pre">식전 행사 (강조 카드)</option>
+                        <option value="main">본식 순서 (일반)</option>
+                        <option value="highlight">주요 시상/하이라이트</option>
+                        <option value="song">제창/공연</option>
+                        <option value="end">폐식/마무리</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">식순 제목 *</label>
+                    <input type="text" id="edit-program-title" required placeholder="예: 졸업장 및 상장 수여" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">담당자 / 비고 (선택)</label>
+                    <input type="text" id="edit-program-note" placeholder="예: 진행: 교무 / 시상보조: 보건교사" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                </div>
+
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                    <button type="button" id="btn-delete-program" onclick="deleteCurrentProgramItem()" class="text-rose-600 hover:bg-rose-50 px-3 py-2 rounded-xl text-sm font-semibold hidden">
+                        🗑️ 삭제하기
+                    </button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" onclick="closeProgramModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 text-sm font-semibold hover:bg-slate-50">취소</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm">저장하기</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 예산 항목 수정 및 추가 모달 -->
+    <div id="budget-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 transform transition-all">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <h3 id="budget-modal-title" class="text-lg font-black text-slate-800">예산 항목 수정</h3>
+                <button onclick="closeBudgetModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold px-2">✕</button>
+            </div>
+
+            <form id="budget-form" onsubmit="saveBudgetItem(event)" class="mt-4 space-y-4">
+                <input type="hidden" id="edit-budget-id">
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">품명(목) *</label>
+                    <input type="text" id="edit-budget-name" required placeholder="예: 현수막, 졸업상품" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">수량 *</label>
+                        <input type="number" id="edit-budget-qty" required min="0" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">단위 *</label>
+                        <input type="text" id="edit-budget-unit" required placeholder="개, 박스" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">단가(원) *</label>
+                        <input type="number" id="edit-budget-price" required min="0" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">예산세부항목</label>
+                    <input type="text" id="edit-budget-category" placeholder="예: 입학식및졸업식-현수막제작" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">비고</label>
+                    <input type="text" id="edit-budget-note" placeholder="예: 강당게시용, 접대용" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-rose-500 focus:outline-none">
+                </div>
+
+                <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                    <button type="button" id="btn-delete-budget" onclick="deleteCurrentBudgetItem()" class="text-rose-600 hover:bg-rose-50 px-3 py-2 rounded-xl text-sm font-semibold hidden">
+                        🗑️ 삭제하기
+                    </button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" onclick="closeBudgetModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 text-sm font-semibold hover:bg-slate-50">취소</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-sm">저장하기</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 알림 토스트 -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        저장되었습니다.
+    </div>
+
+    <script>
+        // PDF 운영계획서 기반 초기 데이터
+        const defaultTasks = [
+            // 사전 업무 추진 내용
+            { id: 'pre-1', phase: 'PRE', title: '학교장 회고사 작성', assignee: '교장', deadline: '2026.12.30.(수)', note: '졸업식 회고사 준비', completed: false },
+            { id: 'pre-2', phase: 'PRE', title: '졸업식 계획 발표', assignee: '교무', deadline: '2026.12.21.(월)', note: '6학년 협조', completed: false },
+            { id: 'pre-3', phase: 'PRE', title: '6학년 생활기록부 입력 확인 및 점검', assignee: '교무, 6학년 담임', deadline: '2026.12.24.(목)', note: '학교점검계획 의거', completed: false },
+            { id: 'pre-4', phase: 'PRE', title: '6학년 건강기록부 정리 및 보완 확인', assignee: '보건교사', deadline: '2026.12.24.(목)', note: '학교점검계획 의거', completed: false },
+            { id: 'pre-5', phase: 'PRE', title: '졸업성적 사정 (장학금·수상자 선정)', assignee: '6학년 담임', deadline: '2026.12.18.(금)', note: '개근상, 학교장상, 장학금 및 각종 봉사상 등', completed: false },
+            { id: 'pre-6', phase: 'PRE', title: '의식가 지도 (4~6학년)', assignee: '4·5·6학년 담임', deadline: '2026.12.24.~2027.1.7.', note: '졸업식 노래 및 교가 연습', completed: false },
+            { id: 'pre-7', phase: 'PRE', title: '송사 동영상 제작', assignee: '5학년 담임', deadline: '2026.12.24.~2027.1.6.', note: '5학년 대표(부회장) 촬영 및 편집', completed: false },
+            { id: 'pre-8', phase: 'PRE', title: '답사 동영상 제작', assignee: '6학년 담임', deadline: '2026.12.24.~2027.1.6.', note: '6학년 대표(전교학생회장) 촬영 및 편집', completed: false },
+            { id: 'pre-9', phase: 'PRE', title: '졸업주간 운영 (6학년)', assignee: '교무, 6학년 담임', deadline: '2027.1.5.~2027.1.7.', note: '우정다지기, 자랑발표회, 편지쓰기 등', completed: false },
+            { id: 'pre-10', phase: 'PRE', title: '졸업식 예행연습 (4~6학년)', assignee: '교무, 6학년 담임', deadline: '2027.1.6.(수)', note: '강당 동선 및 식순 리허설', completed: false },
+            { id: 'pre-11', phase: 'PRE', title: '플래카드 주문 제작', assignee: '교무, 교무행정사', deadline: '2026.12.18.(금)', note: '교문 앞 및 강당 현수막 시안·발주', completed: false },
+            { id: 'pre-12', phase: 'PRE', title: '졸업상품 및 운영물품 품의 및 구입', assignee: '6학년 담임, 행정실', deadline: '2026.12.18.(금)', note: '졸업상품(30개), 화분(4개), 다과 등', completed: false },
+            { id: 'pre-13', phase: 'PRE', title: '가정통신문 및 SMS 문자 발송', assignee: '교무, 교무행정사', deadline: '2026.12.24.(목)', note: '1회(12.24), 2회(1.4) 학부모 책임귀가 안내 포함', completed: false },
+            { id: 'pre-14', phase: 'PRE', title: '수상대장 기록 (졸업 관련상 일체)', assignee: '교무, 교무행정사', deadline: '2026.12.31.(목)', note: '대장 등재 확인', completed: false },
+            { id: 'pre-15', phase: 'PRE', title: '상장 제작 및 출력 / 졸업대장·졸업장 인쇄', assignee: '교무, 교무행정사', deadline: '2026.12.31.(목)', note: '오탈자 교차 검증 필수', completed: false },
+            { id: 'pre-16', phase: 'PRE', title: '학사보고 인쇄', assignee: '교무', deadline: '2027.1.5.(화)', note: '제101회 학사보고 자료', completed: false },
+            { id: 'pre-17', phase: 'PRE', title: '현수막 설치', assignee: '행정실', deadline: '2026.12.21.(월)', note: '교문 앞 및 강당 설치', completed: false },
+            { id: 'pre-18', phase: 'PRE', title: '입간판, 식순 제작 및 배치', assignee: '교무실, 교무행정사', deadline: '2027.1.5.(화)', note: '강당 입구 및 무대 옆 배치', completed: false },
+            { id: 'pre-19', phase: 'PRE', title: '방송 시설 준비 및 점검', assignee: '정보', deadline: '2027.1.6.(수)', note: '마이크, 음향, 송·답사 영상 재생 테스트', completed: false },
+            { id: 'pre-20', phase: 'PRE', title: '의식가 지휘 준비', assignee: '5-2', deadline: '2027.1.7.(목)', note: '지휘봉 준비', completed: false },
+            { id: 'pre-21', phase: 'PRE', title: '명패 제작 (학교장, 운영위원장, 내빈 등)', assignee: '교무행정사', deadline: '2027.1.6.(수)', note: '내빈석 및 단상 명패', completed: false },
+            { id: 'pre-22', phase: 'PRE', title: '난방 시설 가동 및 덧신 준비', assignee: '행정실', deadline: '2027.1.5.(화)', note: '강당 사전 난방 점검', completed: false },
+            { id: 'pre-23', phase: 'PRE', title: '식장 꾸미기 (테이블, 의자, 연설대, 화분 등)', assignee: '전교직원', deadline: '2027.1.6.(수)', note: '강당 좌석 배치도 기준 세팅', completed: false },
+            { id: 'pre-24', phase: 'PRE', title: '상장 및 졸업상품 포장·진열', assignee: '교무실, 교무행정사', deadline: '2027.1.6.(수)', note: '시상 테이블 순서대로 정렬', completed: false },
+            { id: 'pre-25', phase: 'PRE', title: '방역 물품 준비 및 안내', assignee: '보건교사', deadline: '2027.1.6.(수)', note: '강당 입구 비치', completed: false },
+
+            // 졸업식 당일 업무 배정표 (2027.1.7.)
+            { id: 'day-1', phase: 'DAY', title: '[당일 1] 졸업식 전체 진행', assignee: '교무', deadline: '2027.1.7.(목) 10:00', note: '준비물: 식순, 진행 시나리오', completed: false },
+            { id: 'day-2', phase: 'DAY', title: '[당일 2] 내빈·학부모 안내', assignee: '교무행정사', deadline: '2027.1.7.(목) 09:30~', note: '준비물: 방역물품, 덧신', completed: false },
+            { id: 'day-3', phase: 'DAY', title: '[당일 3] 방송 설치 및 음향·영상 조작', assignee: '정보', deadline: '2027.1.7.(목) 09:00~', note: '준비물: 방송 시설, 배경음악, 의식곡 음원', completed: false },
+            { id: 'day-4', phase: 'DAY', title: '[당일 4] 졸업식 공식 사진촬영', assignee: '교무행정사', deadline: '2027.1.7.(목) 10:00~', note: '준비물: 카메라 (수여 장면 및 단체사진)', completed: false },
+            { id: 'day-5', phase: 'DAY', title: '[당일 5] 식장 정리 및 최종 점검', assignee: '교무, 4·5·6학년 담임', deadline: '2027.1.7.(목) 09:00', note: '좌석 및 단상 최종 확인', completed: false },
+            { id: 'day-6', phase: 'DAY', title: '[당일 6] 재학생 아동 관리 및 질서 지도', assignee: '4·5학년 담임', deadline: '2027.1.7.(목) 09:50~', note: '4·5학년 착석 및 행사 중 질서 유지', completed: false },
+            { id: 'day-7', phase: 'DAY', title: '[당일 7] 교내 차량 및 주차 관리', assignee: '행정실', deadline: '2027.1.7.(목) 09:20~', note: '준비물: 주차 구역 안내 표지', completed: false },
+            { id: 'day-8', phase: 'DAY', title: '[당일 8] 식장 및 시설 뒷정리', assignee: '전교직원', deadline: '2027.1.7.(목) 폐식 후', note: '의자·테이블 정리 및 강당 원상복구', completed: false },
+            { id: 'day-9', phase: 'DAY', title: '[당일 9] 졸업장·상장 시상 보조', assignee: '보건교사', deadline: '2027.1.7.(목) 10:00~', note: '단상 위 상장·상품 전달 보조', completed: false },
+
+            // 건전한 졸업문화 및 생활지도
+            { id: 'edu-1', phase: 'EDU', title: '건전한 졸업문화 및 학교폭력 예방교육 (4~6학년)', assignee: '생활', deadline: '2026.12.28.(월)', note: '학급별 1시간 확보 및 운영', completed: false },
+            { id: 'edu-2', phase: 'EDU', title: '졸업 후 학년말 공백기 건전생활 지도', assignee: '6학년 담임', deadline: '2026.12.29.(화)', note: '6학년 대상 건전한 방학·졸업 생활 안내', completed: false },
+            { id: 'edu-3', phase: 'EDU', title: '졸업식 당일 교내 점검 (운동장·건물 주변)', assignee: '6학년 담임', deadline: '2027.1.7.(목)', note: '전 교직원 협조', completed: false },
+            { id: 'edu-4', phase: 'EDU', title: '교문 지도 및 학생 안전 귀가 지도', assignee: '전교직원', deadline: '2027.1.7.(목) 폐식 후', note: '전교생 안전 귀가 확인 및 뒤풀이 예방', completed: false }
+        ];
+
+        // PDF 운영계획서 기반 초기 예산 데이터 (총 2,150,000원 기준)
+        const defaultBudgets = [
+            { id: 'b-1', name: '현수막', qty: 2, unit: '개', price: 100000, category: '입학식및졸업식-현수막제작', note: '강당게시용' },
+            { id: 'b-2', name: '화분(꽃)', qty: 4, unit: '개', price: 50000, category: '입학식및졸업식-운영물품구입', note: '' },
+            { id: 'b-3', name: '졸업상품', qty: 30, unit: '개', price: 50000, category: '입학식및졸업식-졸업식시상품', note: '' },
+            { id: 'b-4', name: '커피', qty: 4, unit: '박스', price: 25000, category: '', note: '접대용' },
+            { id: 'b-5', name: '떡', qty: 4, unit: '박스', price: 31000, category: '', note: '접대용' },
+            { id: 'b-6', name: '종이컵', qty: 1, unit: '박스', price: 10000, category: '', note: '접대용' }
+        ];
+
+        // 상태 관리 (localStorage 연동)
+        const defaultHeaderInfo = {
+            title: '제101회 금천초 졸업식 업무 대시보드',
+            subtitle: '"아쉬운 이별, 새로운 출발!" — 전 교직원이 함께 만드는 건전하고 뜻깊은 졸업식',
+            date: '2027. 1. 7.(목)',
+            time: '오전 10:00~',
+            place: '본교 강당',
+            placeSub: '(금천관)',
+            target: '4~6학년·학부모',
+            targetSub: '전 교직원 협조'
+        };
+
+        const defaultFloorplan = [
+            { id: 'fp-stage', label: '전면 (무대)', sub: '현수막·연설대·상장/상품·화분', x: 8, y: 4, w: 84, cls: 'stage-gradient text-white shadow-md' },
+            { id: 'fp-mc', label: '🎤 진행자 (교무)', sub: '', x: 4, y: 22, w: 28, cls: 'bg-amber-100 border border-amber-300 text-amber-900 shadow-xs' },
+            { id: 'fp-grad-l', label: '🎓 졸업생 (15명)', sub: '좌측 전열', x: 4, y: 35, w: 39, cls: 'bg-blue-600 text-white shadow-sm' },
+            { id: 'fp-grad-r', label: '🎓 졸업생 (15명)', sub: '우측 전열', x: 57, y: 35, w: 39, cls: 'bg-blue-600 text-white shadow-sm' },
+            { id: 'fp-aisle', label: '중앙 통로', sub: '', x: 45, y: 35, w: 10, cls: 'bg-slate-200/90 text-slate-600 border border-dashed border-slate-400' },
+            { id: 'fp-stu-4', label: '재학생 (4학년)', sub: '좌측 중열', x: 4, y: 56, w: 39, cls: 'bg-indigo-100 border border-indigo-200 text-indigo-900' },
+            { id: 'fp-stu-5', label: '재학생 (5학년)', sub: '우측 중열', x: 57, y: 56, w: 39, cls: 'bg-indigo-100 border border-indigo-200 text-indigo-900' },
+            { id: 'fp-par-l', label: '👨‍👩‍👧‍👦 학부모석', sub: '좌측 후열', x: 4, y: 76, w: 39, cls: 'bg-white border border-slate-300 text-slate-700 shadow-xs' },
+            { id: 'fp-par-r', label: '👨‍👩‍👧‍👦 학부모석', sub: '우측 후열', x: 57, y: 76, w: 39, cls: 'bg-white border border-slate-300 text-slate-700 shadow-xs' }
+        ];
+
+        const defaultProgram = [
+            { id: 'p-1', type: 'pre', title: '졸업식 식전 축하공연', note: '식전 행사' },
+            { id: 'p-2', type: 'main', title: '개식사', note: '진행: 교무' },
+            { id: 'p-3', type: 'main', title: '국민의례', note: '' },
+            { id: 'p-4', type: 'highlight', title: '졸업장 및 상장 수여', note: '시상보조: 보건교사' },
+            { id: 'p-5', type: 'highlight', title: '장학증서 수여', note: '' },
+            { id: 'p-6', type: 'main', title: '학교장 회고사', note: '' },
+            { id: 'p-7', type: 'main', title: '송사 및 답사', note: '5학년 부회장 / 6학년 전교학생회장 동영상' },
+            { id: 'p-8', type: 'song', title: '졸업식 노래 제창', note: '지휘: 5-2' },
+            { id: 'p-9', type: 'song', title: '교가 제창', note: '' },
+            { id: 'p-10', type: 'end', title: '폐식사', note: '' }
+        ];
+
+        let headerInfo = JSON.parse(localStorage.getItem('geumcheon_101_header_v1')) || JSON.parse(JSON.stringify(defaultHeaderInfo));
+        let floorplanItems = JSON.parse(localStorage.getItem('geumcheon_101_floorplan_v1')) || JSON.parse(JSON.stringify(defaultFloorplan));
+        let programItems = JSON.parse(localStorage.getItem('geumcheon_101_program_v1')) || JSON.parse(JSON.stringify(defaultProgram));
+        let tasks = JSON.parse(localStorage.getItem('geumcheon_101_tasks_v2')) || JSON.parse(JSON.stringify(defaultTasks));
+        let budgets = JSON.parse(localStorage.getItem('geumcheon_101_budgets_v2')) || JSON.parse(JSON.stringify(defaultBudgets));
+        let currentPhaseFilter = 'ALL';
+        let currentRoleFilter = 'ALL';
+
+        function saveToStorage() {
+            localStorage.setItem('geumcheon_101_header_v1', JSON.stringify(headerInfo));
+            localStorage.setItem('geumcheon_101_floorplan_v1', JSON.stringify(floorplanItems));
+            localStorage.setItem('geumcheon_101_program_v1', JSON.stringify(programItems));
+            localStorage.setItem('geumcheon_101_tasks_v2', JSON.stringify(tasks));
+            localStorage.setItem('geumcheon_101_budgets_v2', JSON.stringify(budgets));
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // 초기 데이터 복원
+        function resetToDefaultData() {
+            headerInfo = JSON.parse(JSON.stringify(defaultHeaderInfo));
+            floorplanItems = JSON.parse(JSON.stringify(defaultFloorplan));
+            programItems = JSON.parse(JSON.stringify(defaultProgram));
+            tasks = JSON.parse(JSON.stringify(defaultTasks));
+            budgets = JSON.parse(JSON.stringify(defaultBudgets));
+            currentPhaseFilter = 'ALL';
+            currentRoleFilter = 'ALL';
+            saveToStorage();
+            updateAll();
+            showToast('2026학년도 운영계획 원안(대시보드·식순·배치도·예산 포함)으로 복원되었습니다.');
+        }
+
+        // 졸업식 식순 렌더링 및 수정/추가/순서 이동
+        function renderProgram() {
+            const container = document.getElementById('program-list');
+            const subEl = document.getElementById('program-subtitle');
+            if (subEl) {
+                subEl.textContent = `${headerInfo.date} ${headerInfo.time} ${headerInfo.place}${headerInfo.placeSub}`;
+            }
+            if (!container) return;
+
+            let mainOrder = 0;
+            const dotColors = {
+                pre: 'bg-amber-400',
+                main: 'bg-blue-600',
+                highlight: 'bg-indigo-600',
+                song: 'bg-emerald-600',
+                end: 'bg-slate-600'
+            };
+
+            container.innerHTML = programItems.map((item, idx) => {
+                const dotClass = dotColors[item.type] || 'bg-blue-600';
+                const isPre = item.type === 'pre';
+                const orderPrefix = isPre ? '' : `${++mainOrder}. `;
+
+                const bodyHtml = isPre
+                    ? `<div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 flex-1">
+                           <span class="text-[11px] font-bold text-amber-700">${item.note || '식전 행사'}</span>
+                           <p class="font-bold text-slate-800 text-sm">${item.title}</p>
+                       </div>`
+                    : `<p class="text-sm font-bold ${item.type === 'highlight' ? 'text-indigo-900' : 'text-slate-800'} flex-1">
+                           ${orderPrefix}${item.title}
+                           ${item.note ? `<span class="text-xs font-normal ${item.type === 'highlight' ? 'text-indigo-600' : 'text-slate-500'}">(${item.note})</span>` : ''}
+                       </p>`;
+
+                return `
+                    <div class="relative flex items-center justify-between gap-2 group">
+                        <span class="absolute -left-[31px] ${isPre ? 'top-2.5' : 'top-1.5'} w-4 h-4 rounded-full ${dotClass} border-2 border-white shadow"></span>
+                        ${bodyHtml}
+                        <div class="flex items-center gap-1 shrink-0 opacity-80 group-hover:opacity-100">
+                            <button onclick="moveProgramItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="text-xs px-1.5 py-1 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 cursor-pointer" title="위로 이동">↑</button>
+                            <button onclick="moveProgramItem(${idx}, 1)" ${idx === programItems.length - 1 ? 'disabled' : ''} class="text-xs px-1.5 py-1 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 cursor-pointer" title="아래로 이동">↓</button>
+                            <button onclick="openProgramModal('${item.id}')" class="text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2 py-1 rounded cursor-pointer" title="식순 수정">✏️</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function moveProgramItem(index, delta) {
+            const targetIdx = index + delta;
+            if (targetIdx < 0 || targetIdx >= programItems.length) return;
+            const temp = programItems[index];
+            programItems[index] = programItems[targetIdx];
+            programItems[targetIdx] = temp;
+            saveToStorage();
+            renderProgram();
+            showToast('식순 순서가 변경되었습니다.');
+        }
+
+        function openProgramModal(programId = null) {
+            const modal = document.getElementById('program-modal');
+            const deleteBtn = document.getElementById('btn-delete-program');
+
+            if (programId) {
+                const item = programItems.find(p => p.id === programId);
+                if (!item) return;
+                document.getElementById('program-modal-title').textContent = '졸업식 식순 수정';
+                document.getElementById('edit-program-id').value = item.id;
+                document.getElementById('edit-program-type').value = item.type;
+                document.getElementById('edit-program-title').value = item.title;
+                document.getElementById('edit-program-note').value = item.note || '';
+                deleteBtn.classList.remove('hidden');
+            } else {
+                document.getElementById('program-modal-title').textContent = '새 식순 추가';
+                document.getElementById('edit-program-id').value = '';
+                document.getElementById('edit-program-type').value = 'main';
+                document.getElementById('edit-program-title').value = '';
+                document.getElementById('edit-program-note').value = '';
+                deleteBtn.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProgramModal() {
+            const modal = document.getElementById('program-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveProgramItem(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-program-id').value;
+            const type = document.getElementById('edit-program-type').value;
+            const title = document.getElementById('edit-program-title').value.trim();
+            const note = document.getElementById('edit-program-note').value.trim();
+
+            if (id) {
+                const idx = programItems.findIndex(p => p.id === id);
+                if (idx !== -1) {
+                    programItems[idx] = { ...programItems[idx], type, title, note };
+                    showToast('식순이 수정되었습니다.');
+                }
+            } else {
+                programItems.push({
+                    id: 'p-' + Date.now(),
+                    type,
+                    title,
+                    note
+                });
+                showToast('새 식순이 추가되었습니다.');
+            }
+
+            saveToStorage();
+            closeProgramModal();
+            renderProgram();
+        }
+
+        function deleteCurrentProgramItem() {
+            const id = document.getElementById('edit-program-id').value;
+            if (!id) return;
+            programItems = programItems.filter(p => p.id !== id);
+            saveToStorage();
+            closeProgramModal();
+            renderProgram();
+            showToast('해당 식순이 삭제되었습니다.');
+        }
+
+        // 대시보드 헤더 렌더링 및 수정 모달
+        function renderHeaderInfo() {
+            document.getElementById('dash-title').textContent = headerInfo.title;
+            document.getElementById('dash-subtitle').textContent = headerInfo.subtitle;
+            document.getElementById('dash-date').textContent = headerInfo.date;
+            document.getElementById('dash-time').textContent = headerInfo.time;
+            document.getElementById('dash-place').textContent = headerInfo.place;
+            document.getElementById('dash-place-sub').textContent = headerInfo.placeSub;
+            document.getElementById('dash-target').textContent = headerInfo.target;
+            document.getElementById('dash-target-sub').textContent = headerInfo.targetSub;
+        }
+
+        function openHeaderModal() {
+            document.getElementById('edit-dash-title').value = headerInfo.title;
+            document.getElementById('edit-dash-subtitle').value = headerInfo.subtitle;
+            document.getElementById('edit-dash-date').value = headerInfo.date;
+            document.getElementById('edit-dash-time').value = headerInfo.time;
+            document.getElementById('edit-dash-place').value = headerInfo.place;
+            document.getElementById('edit-dash-place-sub').value = headerInfo.placeSub;
+            document.getElementById('edit-dash-target').value = headerInfo.target;
+            document.getElementById('edit-dash-target-sub').value = headerInfo.targetSub;
+            const modal = document.getElementById('header-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeHeaderModal() {
+            const modal = document.getElementById('header-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveHeaderInfo(e) {
+            e.preventDefault();
+            headerInfo = {
+                title: document.getElementById('edit-dash-title').value.trim(),
+                subtitle: document.getElementById('edit-dash-subtitle').value.trim(),
+                date: document.getElementById('edit-dash-date').value.trim(),
+                time: document.getElementById('edit-dash-time').value.trim(),
+                place: document.getElementById('edit-dash-place').value.trim(),
+                placeSub: document.getElementById('edit-dash-place-sub').value.trim(),
+                target: document.getElementById('edit-dash-target').value.trim(),
+                targetSub: document.getElementById('edit-dash-target-sub').value.trim()
+            };
+            saveToStorage();
+            renderHeaderInfo();
+            closeHeaderModal();
+            showToast('대시보드 기본 정보가 수정되었습니다.');
+        }
+
+        // 졸업식장 배치도 드래그 앤 드롭 렌더링
+        let dragState = null;
+
+        function renderFloorplan() {
+            const canvas = document.getElementById('floorplan-canvas');
+            if (!canvas) return;
+            canvas.innerHTML = floorplanItems.map(item => `
+                <div
+                    data-fp-id="${item.id}"
+                    class="fp-item absolute rounded-xl px-2 py-2.5 text-center cursor-grab active:cursor-grabbing active:scale-[1.03] active:z-30 transition-transform flex flex-col items-center justify-center ${item.cls}"
+                    style="left: ${item.x}%; top: ${item.y}%; width: ${item.w}%;"
+                >
+                    ${item.sub ? `<div class="text-[10px] opacity-80 leading-tight">${item.sub}</div>` : ''}
+                    <div class="font-bold text-xs sm:text-sm leading-tight">${item.label}</div>
+                </div>
+            `).join('');
+
+            canvas.querySelectorAll('.fp-item').forEach(el => {
+                el.addEventListener('pointerdown', startFloorplanDrag);
+            });
+        }
+
+        function startFloorplanDrag(e) {
+            const el = e.currentTarget;
+            const canvas = document.getElementById('floorplan-canvas');
+            const rect = canvas.getBoundingClientRect();
+            const elRect = el.getBoundingClientRect();
+            const id = el.dataset.fpId;
+
+            el.setPointerCapture(e.pointerId);
+            dragState = {
+                id,
+                el,
+                rect,
+                offsetX: e.clientX - elRect.left,
+                offsetY: e.clientY - elRect.top
+            };
+
+            el.addEventListener('pointermove', moveFloorplanDrag);
+            el.addEventListener('pointerup', endFloorplanDrag);
+            el.addEventListener('pointercancel', endFloorplanDrag);
+        }
+
+        function moveFloorplanDrag(e) {
+            if (!dragState) return;
+            const { el, rect, offsetX, offsetY } = dragState;
+            const elRect = el.getBoundingClientRect();
+
+            let newLeftPx = e.clientX - rect.left - offsetX;
+            let newTopPx = e.clientY - rect.top - offsetY;
+
+            // 캔버스 경계 안으로 제한
+            newLeftPx = Math.max(0, Math.min(newLeftPx, rect.width - elRect.width));
+            newTopPx = Math.max(0, Math.min(newTopPx, rect.height - elRect.height));
+
+            const xPct = (newLeftPx / rect.width) * 100;
+            const yPct = (newTopPx / rect.height) * 100;
+
+            el.style.left = `${xPct}%`;
+            el.style.top = `${yPct}%`;
+        }
+
+        function endFloorplanDrag(e) {
+            if (!dragState) return;
+            const { id, el } = dragState;
+            el.removeEventListener('pointermove', moveFloorplanDrag);
+            el.removeEventListener('pointerup', endFloorplanDrag);
+            el.removeEventListener('pointercancel', endFloorplanDrag);
+
+            const item = floorplanItems.find(f => f.id === id);
+            if (item) {
+                item.x = parseFloat(el.style.left) || 0;
+                item.y = parseFloat(el.style.top) || 0;
+                saveToStorage();
+            }
+            dragState = null;
+        }
+
+        function resetFloorplan() {
+            floorplanItems = JSON.parse(JSON.stringify(defaultFloorplan));
+            saveToStorage();
+            renderFloorplan();
+            showToast('배치도가 초기 위치로 복원되었습니다.');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // 초기 데이터 복원
+        function resetToDefaultData() {
+            tasks = JSON.parse(JSON.stringify(defaultTasks));
+            budgets = JSON.parse(JSON.stringify(defaultBudgets));
+            currentPhaseFilter = 'ALL';
+            currentRoleFilter = 'ALL';
+            saveToStorage();
+            updateAll();
+            showToast('2026학년도 운영계획 원안(예산 포함)으로 복원되었습니다.');
+        }
+
+        // 담당자 키워드 추출 및 정규화
+        function getUniqueRoles() {
+            const roleSet = new Set();
+            tasks.forEach(t => {
+                t.assignee.split(',').forEach(part => {
+                    const clean = part.trim();
+                    if (clean) roleSet.add(clean);
+                });
+            });
+            return Array.from(roleSet);
+        }
+
+        // 상단 KPI 및 인포그래픽 차트 업데이트
+        function updateInfographics() {
+            const total = tasks.length;
+            const completed = tasks.filter(t => t.completed).length;
+            const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+            const roles = getUniqueRoles();
+
+            document.getElementById('stat-total').textContent = `${total}건`;
+            document.getElementById('stat-progress').textContent = `${percent}%`;
+            document.getElementById('stat-completed-count').textContent = `(${completed}/${total})`;
+            document.getElementById('stat-roles').textContent = `${roles.length}개 담당`;
+
+            // 부서별 업무 비중 가로 막대 그래프 생성
+            const roleCounts = {};
+            tasks.forEach(t => {
+                t.assignee.split(',').forEach(part => {
+                    const r = part.trim();
+                    if (r) roleCounts[r] = (roleCounts[r] || 0) + 1;
+                });
+            });
+
+            const sortedRoles = Object.entries(roleCounts).sort((a, b) => b[1] - a[1]);
+            const maxCount = sortedRoles.length > 0 ? sortedRoles[0][1] : 1;
+
+            const colors = ['bg-blue-600', 'bg-indigo-600', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500', 'bg-cyan-600', 'bg-violet-600'];
+            const chartHtml = sortedRoles.map(([role, count], idx) => {
+                const widthPct = Math.max(12, Math.round((count / maxCount) * 100));
+                const colorClass = colors[idx % colors.length];
+                return `
+                    <div class="cursor-pointer group" onclick="setRoleFilter('${role}')">
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-slate-700 group-hover:text-blue-600 transition-colors">${role}</span>
+                            <span class="text-slate-500">${count}건</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                            <div class="${colorClass} h-2.5 rounded-full transition-all duration-500" style="width: ${widthPct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('role-chart-container').innerHTML = chartHtml;
+        }
+
+        // 담당자 필터 칩 렌더링
+        function renderRoleChips() {
+            const roles = getUniqueRoles();
+            const container = document.getElementById('role-filter-chips');
+
+            let html = `
+                <button onclick="setRoleFilter('ALL')" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${currentRoleFilter === 'ALL' ? 'bg-slate-800 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                    전체 담당자
+                </button>
+            `;
+
+            roles.forEach(role => {
+                const isActive = currentRoleFilter === role;
+                html += `
+                    <button onclick="setRoleFilter('${role}')" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${isActive ? 'bg-blue-600 text-white shadow-xs' : 'bg-blue-50 text-blue-700 hover:bg-blue-100'}">
+                        ${role}
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function setPhaseFilter(phase) {
+            currentPhaseFilter = phase;
+            document.querySelectorAll('.phase-tab').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-blue-600', 'shadow-sm', 'font-bold');
+                btn.classList.add('text-slate-600', 'font-medium');
+            });
+            const activeTab = document.getElementById(`tab-${phase}`);
+            activeTab.classList.add('bg-white', 'text-blue-600', 'shadow-sm', 'font-bold');
+            activeTab.classList.remove('text-slate-600', 'font-medium');
+            renderTasks();
+        }
+
+        function setRoleFilter(role) {
+            currentRoleFilter = (currentRoleFilter === role && role !== 'ALL') ? 'ALL' : role;
+            renderRoleChips();
+            renderTasks();
+        }
+
+        // 업무 카드 리스트 렌더링
+        function renderTasks() {
+            const searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
+            const hideCompleted = document.getElementById('hide-completed').checked;
+
+            const filtered = tasks.filter(t => {
+                if (currentPhaseFilter !== 'ALL' && t.phase !== currentPhaseFilter) return false;
+                if (currentRoleFilter !== 'ALL') {
+                    const assignees = t.assignee.split(',').map(s => s.trim());
+                    if (!assignees.includes(currentRoleFilter)) return false;
+                }
+                if (hideCompleted && t.completed) return false;
+                if (searchQuery) {
+                    const matchText = `${t.title} ${t.assignee} ${t.note} ${t.deadline}`.toLowerCase();
+                    if (!matchText.includes(searchQuery)) return false;
+                }
+                return true;
+            });
+
+            const grid = document.getElementById('tasks-grid');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-12 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+                        <p class="text-slate-500 font-medium">조건에 해당하는 업무가 없습니다.</p>
+                        <button onclick="setRoleFilter('ALL'); setPhaseFilter('ALL');" class="mt-2 text-xs text-blue-600 font-bold hover:underline">필터 초기화</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const phaseBadgeMap = {
+                'PRE': { label: '사전추진', cls: 'bg-blue-100 text-blue-700' },
+                'DAY': { label: '당일업무', cls: 'bg-amber-100 text-amber-800' },
+                'EDU': { label: '생활지도', cls: 'bg-rose-100 text-rose-700' }
+            };
+
+            grid.innerHTML = filtered.map(task => {
+                const badge = phaseBadgeMap[task.phase] || phaseBadgeMap['PRE'];
+                const assigneeBadges = task.assignee.split(',').map(a => `
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                        👤 ${a.trim()}
+                    </span>
+                `).join('');
+
+                return `
+                    <div class="rounded-2xl border transition-all p-4 flex flex-col justify-between ${task.completed ? 'bg-slate-50/80 border-slate-200 opacity-75' : 'bg-white border-slate-200 hover:border-blue-300 hover:shadow-md'}">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2.5">
+                                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${badge.cls}">${badge.label}</span>
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="openModal('${task.id}')" class="text-xs font-semibold text-slate-500 hover:text-blue-600 bg-slate-100 hover:bg-blue-50 px-2.5 py-1 rounded-lg transition-colors" title="역할 및 내용 수정">
+                                        ✏️ 역할 수정
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-2.5">
+                                <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTaskComplete('${task.id}')" class="mt-1 w-4 h-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer shrink-0">
+                                <h3 class="font-bold text-slate-800 text-sm sm:text-base leading-snug ${task.completed ? 'line-through text-slate-400' : ''}">
+                                    ${task.title}
+                                </h3>
+                            </div>
+
+                            <div class="mt-3 flex flex-wrap gap-1.5">
+                                ${assigneeBadges}
+                            </div>
+
+                            ${task.note ? `<p class="mt-2.5 text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100">${task.note}</p>` : ''}
+                        </div>
+
+                        <div class="mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <span>📅 ${task.deadline || '기한 미정'}</span>
+                            <span class="font-semibold ${task.completed ? 'text-emerald-600' : 'text-amber-600'}">
+                                ${task.completed ? '완료됨' : '진행중'}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 완료 체크 토글
+        function toggleTaskComplete(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.completed = !task.completed;
+                saveToStorage();
+                updateInfographics();
+                renderTasks();
+                showToast(task.completed ? '업무 완료로 표시했습니다.' : '진행중 상태로 변경했습니다.');
+            }
+        }
+
+        // 모달 열기 (수정 또는 신규)
+        function openModal(taskId = null) {
+            const modal = document.getElementById('task-modal');
+            const deleteBtn = document.getElementById('btn-delete-task');
+
+            if (taskId) {
+                const task = tasks.find(t => t.id === taskId);
+                if (!task) return;
+                document.getElementById('modal-title').textContent = '업무 및 담당 역할 수정';
+                document.getElementById('edit-task-id').value = task.id;
+                document.getElementById('edit-phase').value = task.phase;
+                document.getElementById('edit-title').value = task.title;
+                document.getElementById('edit-assignee').value = task.assignee;
+                document.getElementById('edit-deadline').value = task.deadline;
+                document.getElementById('edit-note').value = task.note;
+                deleteBtn.classList.remove('hidden');
+            } else {
+                document.getElementById('modal-title').textContent = '새 졸업식 업무 및 역할 추가';
+                document.getElementById('edit-task-id').value = '';
+                document.getElementById('edit-phase').value = currentPhaseFilter === 'ALL' ? 'PRE' : currentPhaseFilter;
+                document.getElementById('edit-title').value = '';
+                document.getElementById('edit-assignee').value = currentRoleFilter === 'ALL' ? '' : currentRoleFilter;
+                document.getElementById('edit-deadline').value = '2027.1.6.(수)';
+                document.getElementById('edit-note').value = '';
+                deleteBtn.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('task-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 저장 처리
+        function saveTask(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-task-id').value;
+            const phase = document.getElementById('edit-phase').value;
+            const title = document.getElementById('edit-title').value.trim();
+            const assignee = document.getElementById('edit-assignee').value.trim();
+            const deadline = document.getElementById('edit-deadline').value.trim();
+            const note = document.getElementById('edit-note').value.trim();
+
+            if (id) {
+                const idx = tasks.findIndex(t => t.id === id);
+                if (idx !== -1) {
+                    tasks[idx] = { ...tasks[idx], phase, title, assignee, deadline, note };
+                    showToast('업무 및 담당 역할이 수정되었습니다.');
+                }
+            } else {
+                const newTask = {
+                    id: 'custom-' + Date.now(),
+                    phase,
+                    title,
+                    assignee,
+                    deadline,
+                    note,
+                    completed: false
+                };
+                tasks.unshift(newTask);
+                showToast('새 업무가 추가되었습니다.');
+            }
+
+            saveToStorage();
+            closeModal();
+            updateAll();
+        }
+
+        // 삭제 처리
+        function deleteCurrentTask() {
+            const id = document.getElementById('edit-task-id').value;
+            if (!id) return;
+            tasks = tasks.filter(t => t.id !== id);
+            saveToStorage();
+            closeModal();
+            updateAll();
+            showToast('해당 업무가 삭제되었습니다.');
+        }
+
+        // 예산 테이블 렌더링 및 합계 계산
+        function renderBudgets() {
+            const tbody = document.getElementById('budget-table-body');
+            let total = 0;
+
+            tbody.innerHTML = budgets.map(item => {
+                const amount = (Number(item.qty) || 0) * (Number(item.price) || 0);
+                total += amount;
+                return `
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-3 px-4 font-bold text-slate-800">${item.name}</td>
+                        <td class="py-3 px-3 text-center text-slate-700">${item.qty}</td>
+                        <td class="py-3 px-3 text-center text-slate-500">${item.unit}</td>
+                        <td class="py-3 px-3 text-right text-slate-700">${Number(item.price).toLocaleString()}</td>
+                        <td class="py-3 px-4 text-right font-bold text-slate-900">${amount.toLocaleString()}</td>
+                        <td class="py-3 px-4 text-xs text-slate-600">${item.category || '-'}</td>
+                        <td class="py-3 px-4 text-xs text-slate-500">${item.note || '-'}</td>
+                        <td class="py-3 px-3 text-center">
+                            <button onclick="openBudgetModal('${item.id}')" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-2.5 py-1 rounded-lg transition-colors">
+                                ✏️ 수정
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            const formattedTotal = `${total.toLocaleString()}원`;
+            document.getElementById('stat-budget').textContent = formattedTotal;
+            document.getElementById('budget-total-display').textContent = formattedTotal;
+            document.getElementById('budget-sum-cell').textContent = formattedTotal;
+        }
+
+        function openBudgetModal(budgetId = null) {
+            const modal = document.getElementById('budget-modal');
+            const deleteBtn = document.getElementById('btn-delete-budget');
+
+            if (budgetId) {
+                const item = budgets.find(b => b.id === budgetId);
+                if (!item) return;
+                document.getElementById('budget-modal-title').textContent = '예산 항목 수정';
+                document.getElementById('edit-budget-id').value = item.id;
+                document.getElementById('edit-budget-name').value = item.name;
+                document.getElementById('edit-budget-qty').value = item.qty;
+                document.getElementById('edit-budget-unit').value = item.unit;
+                document.getElementById('edit-budget-price').value = item.price;
+                document.getElementById('edit-budget-category').value = item.category || '';
+                document.getElementById('edit-budget-note').value = item.note || '';
+                deleteBtn.classList.remove('hidden');
+            } else {
+                document.getElementById('budget-modal-title').textContent = '새 예산 항목 추가';
+                document.getElementById('edit-budget-id').value = '';
+                document.getElementById('edit-budget-name').value = '';
+                document.getElementById('edit-budget-qty').value = 1;
+                document.getElementById('edit-budget-unit').value = '개';
+                document.getElementById('edit-budget-price').value = 0;
+                document.getElementById('edit-budget-category').value = '';
+                document.getElementById('edit-budget-note').value = '';
+                deleteBtn.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBudgetModal() {
+            const modal = document.getElementById('budget-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveBudgetItem(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-budget-id').value;
+            const name = document.getElementById('edit-budget-name').value.trim();
+            const qty = Number(document.getElementById('edit-budget-qty').value) || 0;
+            const unit = document.getElementById('edit-budget-unit').value.trim();
+            const price = Number(document.getElementById('edit-budget-price').value) || 0;
+            const category = document.getElementById('edit-budget-category').value.trim();
+            const note = document.getElementById('edit-budget-note').value.trim();
+
+            if (id) {
+                const idx = budgets.findIndex(b => b.id === id);
+                if (idx !== -1) {
+                    budgets[idx] = { ...budgets[idx], name, qty, unit, price, category, note };
+                    showToast('예산 항목이 수정되었습니다.');
+                }
+            } else {
+                budgets.push({
+                    id: 'b-' + Date.now(),
+                    name, qty, unit, price, category, note
+                });
+                showToast('새 예산 항목이 추가되었습니다.');
+            }
+
+            saveToStorage();
+            closeBudgetModal();
+            renderBudgets();
+        }
+
+        function deleteCurrentBudgetItem() {
+            const id = document.getElementById('edit-budget-id').value;
+            if (!id) return;
+            budgets = budgets.filter(b => b.id !== id);
+            saveToStorage();
+            closeBudgetModal();
+            renderBudgets();
+            showToast('예산 항목이 삭제되었습니다.');
+        }
+
+        function updateAll() {
+            renderHeaderInfo();
+            renderProgram();
+            renderFloorplan();
+            updateInfographics();
+            renderRoleChips();
+            renderTasks();
+            renderBudgets();
+        }
+
+        // 초기 실행
+        window.onload = function() {
+            updateAll();
+        };
+    </script>
+</body>
+</html>
