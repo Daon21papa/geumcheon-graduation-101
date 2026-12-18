@@ -760,11 +760,26 @@
             clearTimeout(saveTimer);
             saveTimer = setTimeout(() => {
                 const payload = JSON.stringify({ header: headerInfo, tasks: tasks, budgets: budgets, program: programItems });
-                if (navigator.sendBeacon) {
-                    navigator.sendBeacon(WRITE_URL, new Blob([payload], { type: 'text/plain;charset=utf-8' }));
-                } else {
-                    fetch(WRITE_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload }).catch(err => console.warn('시트 저장 실패', err));
+                let frame = document.getElementById('sheet-save-frame');
+                if (!frame) {
+                    frame = document.createElement('iframe');
+                    frame.id = 'sheet-save-frame';
+                    frame.name = 'sheet-save-frame';
+                    frame.style.display = 'none';
+                    document.body.appendChild(frame);
                 }
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = WRITE_URL;
+                form.target = 'sheet-save-frame';
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'payload';
+                input.value = payload;
+                form.appendChild(input);
+                document.body.appendChild(form);
+                form.submit();
+                form.remove();
             }, 800);
         }
 
