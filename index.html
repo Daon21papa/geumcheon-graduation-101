@@ -1488,7 +1488,7 @@
         // ===== 구글시트 연동 =====
         const SHEET_ID = '1vB9PAP5DFV1zmPeVp5x5Y5C6_gJF40ZQoDwZq6RzVaY';
         async function fetchSheetTab(tab) {
-            const url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json&sheet=' + encodeURIComponent(tab) + '&_=' + Date.now();
+            const url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json&headers=1&sheet=' + encodeURIComponent(tab) + '&_=' + Date.now();
             const res = await fetch(url);
             if (!res.ok) throw new Error(tab + ' ' + res.status);
             const text = await res.text();
