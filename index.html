@@ -755,10 +755,12 @@
 
         const WRITE_URL = 'https://script.google.com/macros/s/AKfycbxb6HmnUOaI7ThYYqcefBjPgRP9mskfZtgdu6549FhQzNYegz7_ZQ438ga_gRyccbUWJw/exec';
         let saveTimer = null;
+        let sheetLoaded = false;
         function saveToStorage() {
             localStorage.setItem('geumcheon_101_floorplan_v1', JSON.stringify(floorplanItems));
             clearTimeout(saveTimer);
             saveTimer = setTimeout(() => {
+                if (!sheetLoaded) return;
                 const payload = JSON.stringify({ header: headerInfo, tasks: tasks, budgets: budgets, program: programItems });
                 let frame = document.getElementById('sheet-save-frame');
                 if (!frame) {
@@ -1520,6 +1522,7 @@
                 if (pRows.length) programItems = pRows.map(r => ({
                     id: String(r[0]), type: String(r[1] || 'main'), title: String(r[2] || ''), note: String(r[3] || '')
                 }));
+                sheetLoaded = true;
                 updateAll();
             } catch (e) {
                 console.warn('구글시트 로드 실패, 기본 데이터 사용', e);
