@@ -91,6 +91,7 @@
             </div>
         </div>
     </header>
+    <p class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3 text-xs text-slate-500">📌 이 페이지의 기본정보·업무·예산·식순은 구글시트에서 불러옵니다. 내용을 바꾸려면 구글시트를 수정한 뒤 새로고침하세요. 화면에서 수정한 내용은 임시로만 적용되고 새로고침하면 시트 기준으로 돌아옵니다. (좌석배치만 이 브라우저에 저장됩니다)</p>
 
     <!-- 메인 컨테이너 -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20 space-y-8">
@@ -744,20 +745,17 @@
             { id: 'p-10', type: 'end', title: '폐식사', note: '' }
         ];
 
-        let headerInfo = JSON.parse(localStorage.getItem('geumcheon_101_header_v1')) || JSON.parse(JSON.stringify(defaultHeaderInfo));
+        let headerInfo = JSON.parse(JSON.stringify(defaultHeaderInfo));
         let floorplanItems = JSON.parse(localStorage.getItem('geumcheon_101_floorplan_v1')) || JSON.parse(JSON.stringify(defaultFloorplan));
-        let programItems = JSON.parse(localStorage.getItem('geumcheon_101_program_v1')) || JSON.parse(JSON.stringify(defaultProgram));
-        let tasks = JSON.parse(localStorage.getItem('geumcheon_101_tasks_v2')) || JSON.parse(JSON.stringify(defaultTasks));
-        let budgets = JSON.parse(localStorage.getItem('geumcheon_101_budgets_v2')) || JSON.parse(JSON.stringify(defaultBudgets));
+        let programItems = JSON.parse(JSON.stringify(defaultProgram));
+        let tasks = JSON.parse(JSON.stringify(defaultTasks));
+        let budgets = JSON.parse(JSON.stringify(defaultBudgets));
         let currentPhaseFilter = 'ALL';
         let currentRoleFilter = 'ALL';
 
         function saveToStorage() {
-            localStorage.setItem('geumcheon_101_header_v1', JSON.stringify(headerInfo));
+            // 기본정보·업무·예산·식순은 구글시트가 원본이라 저장하지 않음 (화면 수정은 임시)
             localStorage.setItem('geumcheon_101_floorplan_v1', JSON.stringify(floorplanItems));
-            localStorage.setItem('geumcheon_101_program_v1', JSON.stringify(programItems));
-            localStorage.setItem('geumcheon_101_tasks_v2', JSON.stringify(tasks));
-            localStorage.setItem('geumcheon_101_budgets_v2', JSON.stringify(budgets));
         }
 
         function showToast(msg) {
@@ -1459,9 +1457,54 @@
             renderBudgets();
         }
 
+
+        // ===== 구글시트 연동 =====
+        const SHEET_ID = '1vB9PAP5DFV1zmPeVp5x5Y5C6_gJF40ZQoDwZq6RzVaY';
+        async function fetchSheetTab(tab) {
+            const url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json&sheet=' + encodeURIComponent(tab) + '&_=' + Date.now();
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(tab + ' ' + res.status);
+            const text = await res.text();
+            const json = JSON.parse(text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1));
+            return (json.table.rows || []).map(r => (r.c || []).map(c => (c && c.v !== null && c.v !== undefined) ? c.v : ''));
+        }
+        async function loadFromSheet() {
+            try {
+                const [info, taskRows, budgetRows, progRows] = await Promise.all([
+                    fetchSheetTab('기본정보'), fetchSheetTab('업무'), fetchSheetTab('예산'), fetchSheetTab('식순')
+                ]);
+                const infoRows = info.filter(r => r[0] && r[0] !== '항목');
+                if (infoRows.length) {
+                    const h = { ...defaultHeaderInfo };
+                    infoRows.forEach(r => { if (r[0] in h) h[r[0]] = String(r[1]); });
+                    headerInfo = h;
+                }
+                const tRows = taskRows.filter(r => r[0] && r[0] !== 'id');
+                if (tRows.length) tasks = tRows.map(r => ({
+                    id: String(r[0]), phase: String(r[1] || 'PRE'), title: String(r[2] || ''),
+                    assignee: String(r[3] || ''), deadline: String(r[4] || ''), note: String(r[5] || ''),
+                    completed: ['완료','TRUE','true','Y','y','1'].includes(String(r[6]).trim())
+                }));
+                const bRows = budgetRows.filter(r => r[0] && r[0] !== 'id');
+                if (bRows.length) budgets = bRows.map(r => ({
+                    id: String(r[0]), name: String(r[1] || ''), qty: Number(r[2]) || 0,
+                    unit: String(r[3] || ''), price: Number(r[4]) || 0,
+                    category: String(r[5] || ''), note: String(r[6] || '')
+                }));
+                const pRows = progRows.filter(r => r[0] && r[0] !== 'id');
+                if (pRows.length) programItems = pRows.map(r => ({
+                    id: String(r[0]), type: String(r[1] || 'main'), title: String(r[2] || ''), note: String(r[3] || '')
+                }));
+                updateAll();
+            } catch (e) {
+                console.warn('구글시트 로드 실패, 기본 데이터 사용', e);
+            }
+        }
+
         // 초기 실행
         window.onload = function() {
             updateAll();
+            loadFromSheet();
         };
     </script>
 </body>
