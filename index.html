@@ -91,7 +91,7 @@
             </div>
         </div>
     </header>
-    <p class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3 text-xs text-slate-500">📌 이 페이지의 기본정보·업무·예산·식순은 구글시트에서 불러옵니다. 내용을 바꾸려면 구글시트를 수정한 뒤 새로고침하세요. 화면에서 수정한 내용은 임시로만 적용되고 새로고침하면 시트 기준으로 돌아옵니다. (좌석배치만 이 브라우저에 저장됩니다)</p>
+    <p class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-3 text-xs text-slate-500">📌 기본정보·업무·예산·식순은 구글시트와 연동됩니다. 이 화면에서 수정하면 시트에 저장되어 다른 사람에게도 보입니다. (좌석배치만 이 브라우저에 저장됩니다)</p>
 
     <!-- 메인 컨테이너 -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20 space-y-8">
@@ -753,9 +753,18 @@
         let currentPhaseFilter = 'ALL';
         let currentRoleFilter = 'ALL';
 
+        const WRITE_URL = 'https://script.google.com/macros/s/AKfycbxb6HmnUOaI7ThYYqcefBjPgRP9mskfZtgdu6549FhQzNYegz7_ZQ438ga_gRyccbUWJw/exec';
+        let saveTimer = null;
         function saveToStorage() {
-            // 기본정보·업무·예산·식순은 구글시트가 원본이라 저장하지 않음 (화면 수정은 임시)
             localStorage.setItem('geumcheon_101_floorplan_v1', JSON.stringify(floorplanItems));
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => {
+                fetch(WRITE_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ header: headerInfo, tasks: tasks, budgets: budgets, program: programItems })
+                }).catch(err => console.warn('시트 저장 실패', err));
+            }, 800);
         }
 
         function showToast(msg) {
